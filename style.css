@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
 *,
 *::before,
 *::after {
@@ -6,10 +8,17 @@
 
 body {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   font-family: "Outfit", sans-serif;
   line-height: 1.5;
   color: #222;
   background: #fff;
+}
+
+body, html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 header,
