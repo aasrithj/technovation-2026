@@ -1,23 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Technovation 2026 | CarbonSense | Aasrith Jangala and Abhaya Pullela | DIG Clan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
-  <link rel="stylesheet" href="style.css">
-  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technovation 2026 | CarbonSense | Aasrith Jangala and Abhaya Pullela | DIG Clan</title>
+    <link rel="icon" href="./images/leaf.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Technovation</h1>
-  </header>
-
-  <main>
-    <p>Your content goes here.</p>
-  </main>
-  <script src="script.js"></script>
+    <!-- Navbar -->
+    <nav class="navbar" id="top">
+        <a href="index.html" class="logo">
+            <!-- Logo -->
+            <img src="./images/leaf.svg" class="logo-image" alt="CarbonSense Home" height="50" width="50">
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
+            <span class="span-1"></span>
+            <span class="span-2"></span>
+            <span class="span-3"></span>
+        </button>
+        <!-- Navbar Links -->
+        <ul class="nav-links" id="site-navigation">
+            <li><a href="#api-docs">API Docs</a></li>
+            <li><a href="#run-times">Run Times</a></li>
+            <li><a href="#data">Data</a></li>
+            <li><a href="#check" class="nav-button">Check Footprint</a></li>
+        </ul>
+    </nav>
+    <!-- Hero Section -->
+    <section class="section-hero" id="home">
+        <div class="content">
+            <div class="content-text">
+                <h1 class="top-text-parent">
+                    <span class="header-text">Run your code when</span>
+                    <span class="header-text-2">power is cleaner.</span>
+                </h1>
+                <p class="intro-description">CarbonSense shows how much carbon comes with Virginia&rsquo;s electricity, and how your code can use less of it.</p>
+            </div>
+        </div>
+        <!-- Hero Section Buttons -->
+        <div class="buttons-container">
+            <div class="cta-button">
+                <a href="#why" class="cta-about">Why It Matters</a>
+            </div>
+            <div class="cta-button-2">
+                <a href="https://www.youtube.com/watch?v=5WO4vCaPHUA" class="cta-contact" target="_blank" rel="noopener">Watch Our Video →</a>
+            </div>
+        </div>
+    </section>
+    <!-- Section 1: Why Is This Important? -->
+    <section class="section-1-why" id="why">
+        <div class="section-1-why-heading">
+            <h2 class="heading">Why Is This Important?</h2>
+        </div>
+        <!-- Chart -->
+        <div class="chart-parent">
+            <iframe src="carbon.html" title="Virginia carbon impact chart" class="chart-frame" scrolling="no"></iframe>
+        </div>
+        <div class="section-1-why-paragraph">
+            <p class="paragraph">The Purpose of the Carbon Sense Website is to help promote understanding of people about the</p>
+        </div>
+    </section>
+    <!-- JS Link -->
+    <script src="script.js"></script>
 </body>
 </html>
