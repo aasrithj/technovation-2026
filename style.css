@@ -37,7 +37,7 @@
 
 ::selection {
   background-color: var(--dark-green-color);
-  color: #ffffff;
+  color: var(--secondary-color);
 }
 
 body {
@@ -67,7 +67,7 @@ img {
   left: 0;
   width: 100%;
   max-width: calc(100% - 1.4rem);
-  background-color: var(--primary-color);
+  background-color: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 12px 30px;
@@ -84,6 +84,10 @@ img {
 
 .logo-image {
   display: block;
+  padding: 0.5rem;
+  background-color: var(--dark-green-color);
+  border-radius: 1rem;
+  corner-shape: squircle;
 }
 
 .nav-links {
@@ -141,7 +145,6 @@ img {
   animation: pulse-glow 4s ease-in-out infinite alternate;
 }
 
-/* Wide, soft green glow */
 .section-hero::before {
   top: 0;
   width: clamp(900px, 100%, 1600px);
@@ -157,7 +160,6 @@ img {
   );
 }
 
-/* Smaller, brighter center that pulses at a slightly different time */
 .section-hero::after {
   top: 20%;
   width: clamp(500px, 55%, 900px);
@@ -271,19 +273,24 @@ img {
   align-items: center;
   gap: 2.5rem;
   padding: 4rem 1.5rem 6rem;
+  background-color: rgba(31, 31, 31, 0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+
 
 .section-1-why-heading {
   font-size: 1.5rem;
   text-align: center;
-  
+  background-color: transparent;
 }
 
 .chart-parent {
   width: 100%;
   max-width: 1200px;
   padding: 10px;
-  background: linear-gradient(to right, #82D993, #63bc4f);
+  background: linear-gradient(to right, #000000, #ffffff);
   border-radius: 50px;
 }
 
@@ -416,6 +423,7 @@ img {
 
   .section-1-why {
     padding: 3rem 0.7rem 4rem;
+    background-color: transparent;
   }
 
   .chart-parent {
