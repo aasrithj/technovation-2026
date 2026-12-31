@@ -284,11 +284,19 @@ img {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.leaf-2-image {
+  padding: 0.3rem;
+  background-color: var(--dark-green-color);
+  border-radius: 30%;
+  corner-shape: squircle;
+}
 
 .section-1-why-heading {
   font-size: 1.75rem;
   text-align: left;
   background-color: transparent;
+  display: flex;
+  flex-direction: column;
 }
 
 .section-1-top-text {
@@ -300,9 +308,11 @@ img {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   font-size: 1.15rem;
   line-height: 1.6;
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 1rem;
 }
 
 .chart-visual-content {
@@ -328,13 +338,11 @@ img {
 
 .section-1-why-paragraph {
   max-width: calc(600px + 1rem);
-  padding-left: calc(1rem - 4px);
-  border-left: 4px solid var(--green-color);
   font-size: 1.2rem;
   line-height: 1.6;
   margin-top: 2rem;
 }
-
+ 
 @media (max-width: 950px) {
   .top-text-parent {
     font-size: 3.8rem;
