@@ -135,7 +135,7 @@ img {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  margin-top: 1rem;
+  margin-top: 2rem;
 }
 
 .section-hero::before,
@@ -273,10 +273,11 @@ img {
 
 .section-1-why {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 2.5rem;
-  padding: 4rem 1.5rem 6rem;
+  justify-content: space-around;
+  gap: 2rem;
+  padding: 4rem;
   background-color: rgba(31, 31, 31, 0.03);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -291,7 +292,7 @@ img {
 }
 
 .chart-parent {
-  width: 100%;
+  width: 300%;
   max-width: 1200px;
   padding: 10px;
   background: linear-gradient(to right, #000000, #ffffff);
@@ -312,7 +313,7 @@ img {
   border-left: 4px solid var(--green-color);
   font-size: 1.2rem;
   line-height: 1.6;
-  
+  margin-top: 3rem;
 }
 
 @media (max-width: 950px) {
