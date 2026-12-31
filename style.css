@@ -275,8 +275,8 @@ img {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-around;
-  gap: 2rem;
+  justify-content: center;
+  gap: 8rem;
   padding: 4rem;
   background-color: rgba(31, 31, 31, 0.03);
   backdrop-filter: blur(24px);
@@ -287,24 +287,43 @@ img {
 
 .section-1-why-heading {
   font-size: 1.5rem;
-  text-align: center;
+  text-align: left;
   background-color: transparent;
 }
 
+.section-1-top-text {
+  flex: 1 1 0;
+  max-width: 480px;
+}
+
+.section-1-why-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.chart-visual-content {
+  flex: 1.8 1 0;
+  min-width: 0;
+  max-width: 660px;
+}
+
 .chart-parent {
-  width: 300%;
-  max-width: 1200px;
-  padding: 10px;
-  background: linear-gradient(to right, #000000, #ffffff);
-  border-radius: 50px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 32px;
+  box-shadow: 0 0 90px rgba(130, 217, 147, 0.3);
 }
 
 .chart-frame {
   display: block;
   width: 100%;
-  height: 800px;
+  height: 600px;
   border: 0;
-  border-radius: 40px;
 }
 
 .section-1-why-paragraph {
@@ -313,12 +332,24 @@ img {
   border-left: 4px solid var(--green-color);
   font-size: 1.2rem;
   line-height: 1.6;
-  margin-top: 3rem;
+  margin-top: 2rem;
 }
 
 @media (max-width: 950px) {
   .top-text-parent {
     font-size: 3.8rem;
+  }
+
+  .section-1-why {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .section-1-top-text,
+  .chart-visual-content {
+    flex: none;
+    width: 100%;
+    max-width: 720px;
   }
 }
 
@@ -439,8 +470,8 @@ img {
     border-radius: 24px;
   }
 
-  .section-1-why-paragraph {
-    margin: 0 0.5rem;
+  .section-1-top-text {
+    padding: 0 0.7rem;
   }
 }
 

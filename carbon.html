@@ -1,158 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virginia carbon impact chart</title>
-<style>
-body{margin:0}
-.va-carbon{--black-color:#222;--secondary-color:#f0f0f0;--green-color:#24b504;container-type:inline-size;background:var(--black-color);color:var(--secondary-color);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;text-align:left}
-.va-carbon *{box-sizing:border-box;margin:0;padding:0}
-.va-carbon .in{padding:48px}
-.va-carbon h2{font-size:42px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:19em;color:inherit;text-wrap:balance}
-.va-carbon h2 mark{background:none;color:var(--green-color)}
-.va-carbon .sub{font-size:17px;margin:14px 0 44px;max-width:44em}
-.va-carbon .plot{position:relative;height:300px;margin-left:30px;border-bottom:2px solid var(--secondary-color)}
-.va-carbon .bars{position:absolute;inset:0;display:flex}
-.va-carbon .bars i{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;padding:0 1px;font-style:normal}
-.va-carbon .bars b{display:block;width:100%;background:var(--secondary-color);border-radius:2px 2px 0 0}
-.va-carbon .bars .hot b{background:var(--green-color)}
-.va-carbon .bars em{display:none;position:absolute;z-index:2;top:-34px;left:0;white-space:nowrap;font-style:normal;font-size:14px;font-weight:700;background:var(--secondary-color);color:var(--black-color);padding:4px 9px;border-radius:4px;pointer-events:none}
-.va-carbon .bars .r em{left:auto;right:0}
-.va-carbon .bars i:hover{box-shadow:inset 0 0 0 1px var(--secondary-color)}
-.va-carbon .bars i:hover em{display:block}
-.va-carbon .plot u{position:absolute;left:0;right:0;border-top:1px dotted var(--secondary-color);text-decoration:none}
-.va-carbon .plot u span{position:absolute;left:-30px;top:-10px;font-size:14px}
-.va-carbon .note{position:absolute;font-size:15px;line-height:1.3}
-.va-carbon .note strong{display:block;font-size:26px;font-weight:800}
-.va-carbon .axis{position:relative;height:24px;margin:8px 0 0 30px;font-size:14px}
-.va-carbon .axis span{position:absolute;transform:translateX(-50%)}
-.va-carbon .axis span:last-child{transform:translateX(-75%)}
-.va-carbon .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
-.va-carbon .s{border-top:4px solid var(--green-color);padding-top:14px}
-.va-carbon .s strong{display:block;font-size:32px;line-height:1.1;font-weight:800;white-space:nowrap}
-.va-carbon .s p{font-size:15px;margin-top:8px}
-.va-carbon .src{font-size:13px;margin-top:36px;max-width:75em}
-@container (max-width:760px){
-.va-carbon .in{padding:28px 20px}
-.va-carbon h2{font-size:29px}
-.va-carbon .sub{font-size:16px;margin-bottom:40px}
-.va-carbon .plot{height:230px}
-.va-carbon .bars i{padding:0 .5px}
-.va-carbon .stats{grid-template-columns:1fr 1fr;gap:24px 18px}
-.va-carbon .s strong{font-size:26px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virginia carbon impact chart</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
+    <style>
+        :root {
+            --lime-color: #A3F03C;
+            --bar-color: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Outfit", Arial, sans-serif;
+            line-height: 1.4;
+            color: #FFFFFF;
+        }
+
+        .chart-card {
+            padding: 2rem;
+            background-color: rgba(14, 16, 14, 0.8);
+        }
+
+        .chart-title {
+            font-size: 1.8rem;
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+
+        .chart-title span {
+            color: var(--lime-color);
+        }
+
+        .chart-subtitle {
+            margin-top: 0.6rem;
+            text-wrap: balance;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .bars {
+            display: flex;
+            height: 220px;
+            margin-top: 1.5rem;
+        }
+
+        .bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .bar-space {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            width: 100%;
+            padding-top: 2.5rem;
+        }
+
+        .bar-number {
+            height: 0;
+            font-weight: 600;
+            translate: 0 -1.7rem;
+        }
+
+        .bar-fill {
+            width: 75%;
+            max-width: 44px;
+            background-color: var(--bar-color);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .bar-year {
+            width: 100%;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.9rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .bar-now .bar-fill {
+            background-color: var(--lime-color);
+        }
+
+        .bar-now .bar-number {
+            font-size: 1.7rem;
+            font-weight: 800;
+            translate: 0 -2.5rem;
+        }
+
+        .facts {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .fact {
+            flex: 1;
+        }
+
+        .fact-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .fact-text {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        @media (max-width: 520px) {
+            .chart-card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .chart-title {
+                font-size: 1.5rem;
+            }
+
+            .bars {
+                height: 200px;
+            }
+
+            .bar-year {
+                font-size: 0.75rem;
+            }
+
+            .facts {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="va-carbon">
-<div class="in">
-<h2>Carbon&rsquo;s cost in Virginia: Norfolk now floods <mark>15 days a year</mark>, up from 1</h2>
-<p class="sub">Days per year that high tide flooded Norfolk, 1950&ndash;2025. Carbon emissions warm the planet, which raises the sea.</p>
-<div class="plot" role="img" aria-label="Bar chart of high-tide flood days per year in Norfolk, Virginia. The average rose from about 1 day a year in 1950 to 1959 to about 15 days a year in 2016 to 2025, peaking at 20 days in 2024.">
-<u style="bottom:50%"><span>10</span></u><u style="bottom:100%"><span>20</span></u>
-<div class="bars">
-<i><b style="height:0%"></b><em>1950: 0 days</em></i>
-<i><b style="height:5%"></b><em>1951: 1 day</em></i>
-<i><b style="height:0%"></b><em>1952: 0 days</em></i>
-<i><b style="height:5%"></b><em>1953: 1 day</em></i>
-<i><b style="height:0%"></b><em>1954: 0 days</em></i>
-<i><b style="height:5%"></b><em>1955: 1 day</em></i>
-<i><b style="height:15%"></b><em>1956: 3 days</em></i>
-<i><b style="height:5%"></b><em>1957: 1 day</em></i>
-<i><b style="height:10%"></b><em>1958: 2 days</em></i>
-<i><b style="height:0%"></b><em>1959: 0 days</em></i>
-<i><b style="height:5%"></b><em>1960: 1 day</em></i>
-<i><b style="height:20%"></b><em>1961: 4 days</em></i>
-<i><b style="height:20%"></b><em>1962: 4 days</em></i>
-<i><b style="height:0%"></b><em>1963: 0 days</em></i>
-<i><b style="height:20%"></b><em>1964: 4 days</em></i>
-<i><b style="height:5%"></b><em>1965: 1 day</em></i>
-<i><b style="height:0%"></b><em>1966: 0 days</em></i>
-<i><b style="height:15%"></b><em>1967: 3 days</em></i>
-<i><b style="height:10%"></b><em>1968: 2 days</em></i>
-<i><b style="height:5%"></b><em>1969: 1 day</em></i>
-<i><b style="height:5%"></b><em>1970: 1 day</em></i>
-<i><b style="height:10%"></b><em>1971: 2 days</em></i>
-<i><b style="height:20%"></b><em>1972: 4 days</em></i>
-<i><b style="height:10%"></b><em>1973: 2 days</em></i>
-<i><b style="height:5%"></b><em>1974: 1 day</em></i>
-<i><b style="height:0%"></b><em>1975: 0 days</em></i>
-<i><b style="height:0%"></b><em>1976: 0 days</em></i>
-<i><b style="height:5%"></b><em>1977: 1 day</em></i>
-<i><b style="height:10%"></b><em>1978: 2 days</em></i>
-<i><b style="height:0%"></b><em>1979: 0 days</em></i>
-<i><b style="height:0%"></b><em>1980: 0 days</em></i>
-<i><b style="height:20%"></b><em>1981: 4 days</em></i>
-<i><b style="height:10%"></b><em>1982: 2 days</em></i>
-<i><b style="height:25%"></b><em>1983: 5 days</em></i>
-<i><b style="height:0%"></b><em>1984: 0 days</em></i>
-<i><b style="height:10%"></b><em>1985: 2 days</em></i>
-<i><b style="height:10%"></b><em>1986: 2 days</em></i>
-<i><b style="height:20%"></b><em>1987: 4 days</em></i>
-<i class="r"><b style="height:20%"></b><em>1988: 4 days</em></i>
-<i class="r"><b style="height:15%"></b><em>1989: 3 days</em></i>
-<i class="r"><b style="height:5%"></b><em>1990: 1 day</em></i>
-<i class="r"><b style="height:15%"></b><em>1991: 3 days</em></i>
-<i class="r"><b style="height:35%"></b><em>1992: 7 days</em></i>
-<i class="r"><b style="height:25%"></b><em>1993: 5 days</em></i>
-<i class="r"><b style="height:15%"></b><em>1994: 3 days</em></i>
-<i class="r"><b style="height:10%"></b><em>1995: 2 days</em></i>
-<i class="r"><b style="height:10%"></b><em>1996: 2 days</em></i>
-<i class="r"><b style="height:30%"></b><em>1997: 6 days</em></i>
-<i class="r"><b style="height:60%"></b><em>1998: 12 days</em></i>
-<i class="r"><b style="height:35%"></b><em>1999: 7 days</em></i>
-<i class="r"><b style="height:25%"></b><em>2000: 5 days</em></i>
-<i class="r"><b style="height:10%"></b><em>2001: 2 days</em></i>
-<i class="r"><b style="height:5%"></b><em>2002: 1 day</em></i>
-<i class="r"><b style="height:35%"></b><em>2003: 7 days</em></i>
-<i class="r"><b style="height:15%"></b><em>2004: 3 days</em></i>
-<i class="r"><b style="height:20%"></b><em>2005: 4 days</em></i>
-<i class="r"><b style="height:35%"></b><em>2006: 7 days</em></i>
-<i class="r"><b style="height:10%"></b><em>2007: 2 days</em></i>
-<i class="r"><b style="height:40%"></b><em>2008: 8 days</em></i>
-<i class="r"><b style="height:70%"></b><em>2009: 14 days</em></i>
-<i class="r"><b style="height:30%"></b><em>2010: 6 days</em></i>
-<i class="r"><b style="height:30%"></b><em>2011: 6 days</em></i>
-<i class="r"><b style="height:20%"></b><em>2012: 4 days</em></i>
-<i class="r"><b style="height:50%"></b><em>2013: 10 days</em></i>
-<i class="r"><b style="height:45%"></b><em>2014: 9 days</em></i>
-<i class="r"><b style="height:50%"></b><em>2015: 10 days</em></i>
-<i class="hot r"><b style="height:65%"></b><em>2016: 13 days</em></i>
-<i class="hot r"><b style="height:60%"></b><em>2017: 12 days</em></i>
-<i class="hot r"><b style="height:70%"></b><em>2018: 14 days</em></i>
-<i class="hot r"><b style="height:65%"></b><em>2019: 13 days</em></i>
-<i class="hot r"><b style="height:70%"></b><em>2020: 14 days</em></i>
-<i class="hot r"><b style="height:55%"></b><em>2021: 11 days</em></i>
-<i class="hot r"><b style="height:75%"></b><em>2022: 15 days</em></i>
-<i class="hot r"><b style="height:85%"></b><em>2023: 17 days</em></i>
-<i class="hot r"><b style="height:100%"></b><em>2024: 20 days</em></i>
-<i class="hot r"><b style="height:85%"></b><em>2025: 17 days</em></i>
-</div>
-<div class="note" style="left:0;bottom:24%"><strong>1 day</strong>average, 1950s</div>
-<div class="note" style="right:15%;bottom:74%;text-align:right"><strong>15 days</strong>average, 2016&ndash;25</div>
-</div>
-<div class="axis" aria-hidden="true"><span style="left:0.66%">1950</span><span style="left:26.97%">1970</span><span style="left:53.29%">1990</span><span style="left:79.61%">2010</span><span style="left:99.34%">2025</span></div>
-<div class="stats">
-<div class="s"><strong>+10 in</strong><p>Sea level rise on Virginia&rsquo;s coast, 1970 to 2020. The U.S. average was 6 in.</p></div>
-<div class="s"><strong>+2.5&deg;F</strong><p>Warming in Virginia from 1970 to 2024. 2024 was the hottest year on record.</p></div>
-<div class="s"><strong>+56%</strong><p>More days with 2+ inches of rain in 2020&ndash;24 than the long-term average.</p></div>
-<div class="s"><strong>100+ days</strong><p>Norfolk flooding projected per year by midcentury as seas keep rising.</p></div>
-</div>
-<p class="src">Carbon isn&rsquo;t the only cause: Virginia&rsquo;s coast is also sinking, which adds to sea level rise and flooding. Global emissions drive these changes, not Virginia&rsquo;s alone. Sources: NOAA Tides &amp; Currents, Sewells Point gauge; NOAA State Climate Summary for Virginia, 2025.</p>
-</div>
-</div>
-<script>
-// Tells index.html how tall the chart is, so the iframe can fit it
-const chart = document.querySelector(".va-carbon");
+    <div class="chart-card">
+        <!-- Heading -->
+        <div class="chart-heading">
+            <h2 class="chart-title">Norfolk now floods <span>16 days a year</span>, up from 1</h2>
+            <p class="chart-subtitle">Average days of high-tide flooding per year, 1950&ndash;2025. Carbon emissions warm the planet, which raises the sea.</p>
+        </div>
+        <!-- Bars: height is the average compared to the 2020s (15.7 days = 100%) -->
+        <div class="bars" role="img" aria-label="Bar chart of the average high-tide flood days per year in Norfolk, Virginia, by decade. 1950s: 1. 1960s: 2. 1970s: 1. 1980s: 3. 1990s: 5. 2000s: 5. 2010s: 10. 2020 to 2025: 16.">
+            <div class="bar">
+                <div class="bar-space">
+                    <p class="bar-number">1</p>
+                    <div class="bar-fill" style="height: 6%"></div>
+                </div>
+                <p class="bar-year">1950s</p>
+            </div>
+            <div class="bar">
+                <div class="bar-space">
+                    <p class="bar-number">2</p>
+                    <div class="bar-fill" style="height: 13%"></div>
+                </div>
+                <p class="bar-year">1960s</p>
+            </div>
+            <div class="bar">
+                <div class="bar-space">
+                    <p class="bar-number">1</p>
+                    <div class="bar-fill" style="height: 8%"></div>
+                </div>
+                <p class="bar-year">1970s</p>
+            </div>
+            <div class="bar">
+                <div class="bar-space">
+                    <p class="bar-number">3</p>
+                    <div class="bar-fill" style="height: 17%"></div>
+                </div>
+                <p class="bar-year">1980s</p>
+            </div>
+            <div class="bar">
+                <div class="bar-space">
+                    <p class="bar-number">5</p>
+                    <div class="bar-fill" style="height: 31%"></div>
+                </div>
+                <p class="bar-year">1990s</p>
+            </div>
+            <div class="bar">
+                <div class="bar-space">
+                    <p class="bar-number">5</p>
+                    <div class="bar-fill" style="height: 34%"></div>
+                </div>
+                <p class="bar-year">2000s</p>
+            </div>
+            <div class="bar">
+                <div class="bar-space">
+                    <p class="bar-number">10</p>
+                    <div class="bar-fill" style="height: 62%"></div>
+                </div>
+                <p class="bar-year">2010s</p>
+            </div>
+            <div class="bar bar-now">
+                <div class="bar-space">
+                    <p class="bar-number">16</p>
+                    <div class="bar-fill" style="height: 100%"></div>
+                </div>
+                <p class="bar-year">2020s</p>
+            </div>
+        </div>
+        <!-- Facts -->
+        <div class="facts">
+            <div class="fact">
+                <p class="fact-number">+10 in</p>
+                <p class="fact-text">Virginia sea level,<br>1970&ndash;2020</p>
+            </div>
+            <div class="fact">
+                <p class="fact-number">+2.5&deg;F</p>
+                <p class="fact-text">Virginia warming,<br>1970&ndash;2024</p>
+            </div>
+            <div class="fact">
+                <p class="fact-number">100+ days</p>
+                <p class="fact-text">Norfolk flooding a year, projected by midcentury</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Tells index.html how tall the chart is, so the iframe can fit it
+        const chart = document.querySelector(".chart-card");
 
-function sendHeight() {
-  parent.postMessage({ chartHeight: chart.offsetHeight }, "*");
-}
+        function sendHeight() {
+            parent.postMessage({ chartHeight: Math.ceil(chart.getBoundingClientRect().height) }, "*");
+        }
 
-sendHeight(); // as soon as the page loads
-new ResizeObserver(sendHeight).observe(chart); // every time the size changes
-window.addEventListener("message", sendHeight); // when index.html asks for it
-</script>
+        sendHeight(); // as soon as the page loads
+        new ResizeObserver(sendHeight).observe(chart); // every time the size changes
+        window.addEventListener("message", sendHeight); // when index.html asks for it
+    </script>
 </body>
 </html>
