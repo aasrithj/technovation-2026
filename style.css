@@ -146,7 +146,7 @@ img {
   translate: -50% 0;
   z-index: -1;
   pointer-events: none;
-  animation: pulse-glow 4s ease-in-out infinite alternate;
+  animation: pulse-glow 1s infinite alternate;
 }
 
 .section-hero::before {
@@ -155,12 +155,12 @@ img {
   height: 115%;
   background: radial-gradient(
     closest-side,
-    rgba(130, 217, 147, 0.5) 0%,
-    rgba(110, 197, 128, 0.41) 20%,
-    rgba(82, 165, 98, 0.3) 40%,
-    rgba(58, 138, 66, 0.17) 60%,
-    rgba(47, 125, 50, 0.06) 80%,
-    rgba(47, 125, 50, 0) 100%
+    rgba(38, 166, 91, 0.5) 0%,
+    rgba(32, 154, 84, 0.41) 20%,
+    rgba(26, 140, 76, 0.28) 40%,
+    rgba(20, 124, 67, 0.15) 60%,
+    rgba(15, 108, 58, 0.05) 80%,
+    rgba(15, 108, 58, 0) 100%
   );
 }
 
@@ -170,7 +170,7 @@ img {
   height: 60%;
   background: radial-gradient(
     closest-side,
-    rgba(200, 255, 212, 0.22) 0%,
+    rgba(200, 255, 212, 0.12) 0%,
     rgba(160, 235, 176, 0.12) 35%,
     rgba(130, 217, 147, 0.04) 70%,
     rgba(130, 217, 147, 0) 100%
