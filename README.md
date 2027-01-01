@@ -1,4 +1,4 @@
-# technovation-2026
+# technovation-2026-2027
 
 This is the project repository for the 2026 Technovation competition, involving the team members Aasrith Jangala (myself) and Abhaya Pullela.
 
